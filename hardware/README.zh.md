@@ -6,7 +6,7 @@
 
 > 💡 **一句话**：每块电路板一个文件夹。目前只有一块，而且还在图纸阶段。
 
-<img src="../docs/assets/board-1.zh.svg" alt="第一块板的步骤：电路图已完成，下一步选定元件封装" width="100%">
+<img src="../docs/assets/board-1.zh.svg" alt="第一块板的步骤：电路图和元件封装已完成，正在布局" width="100%">
 
 每块板一个目录。**改版不覆盖旧版**：B 版和 A 版并排放着。
 
@@ -14,7 +14,7 @@
 
 | 板子 | 阶段 | 状态 | 说明 |
 |---|:---:|:---:|---|
-| [`stage1-signal-adapter`](stage1-signal-adapter/README.zh.md) | 1 | `[ ]` Rev A——原理图完工，封装未分配 | 被动信号转接板，10 个连接 / 14 个网络，Pi ↔ D50A |
+| [`stage1-signal-adapter`](stage1-signal-adapter/README.zh.md) | 1 | `[ ]` Rev A——元件已摆好，铜线未画。另有一个已画完的[简化版](stage1-signal-adapter/kicad/README.zh.md) | 被动信号转接板，10 个连接 / 14 个网络，Pi ↔ D50A |
 
 目前还没有打样过任何板子。第 0 阶段有意不做板。
 

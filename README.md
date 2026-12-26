@@ -32,7 +32,8 @@ Before the clever boards comes a simple one. It teaches me every step from drawi
 | | Part | Today |
 | :-: | --- | --- |
 | ✅ | ✏️ Circuit of the first board | Drawn. All 14 connections match the plan |
-| 🔨 | 📐 Part outlines | Next step: 14 parts to assign |
+| 🔨 | 📐 Layout of the first board | All 14 parts are chosen and placed. The copper lines come next |
+| 🔨 | 🧪 A simpler version, without resistors | Lines drawn, automatic check passes. [How the two differ](hardware/stage1-signal-adapter/kicad/README.md) |
 | ⏳ | 🏭 A real board | None made yet |
 | ⏳ | 💾 Chip programs | None yet. The first board does not need one |
 

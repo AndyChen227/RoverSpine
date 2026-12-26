@@ -21,15 +21,15 @@ WHEELTEC D50A motor driver with one small passive board and two ribbon cables.
 
 ## Status
 
-`[ ]` **Rev A — schematic complete, footprints not assigned.**
+`[ ]` **Rev A — parts chosen and placed, copper lines not drawn.** A simpler version without resistors is fully drawn: [the two designs](kicad/README.md).
 
 | Item | State |
 |---|---|
 | Schematic | Complete — 14 nets |
-| ERC | 44 / 0 — 30 unused Pi-header pins by design, plus 14 symbols with no footprint |
+| ERC | 30 / 0 — the 30 unused Pi-header pins, by design |
 | Netlist check | `ALL PASS` |
-| Footprint check | `FAIL` — 14 to assign |
-| PCB layout | Not started |
+| Footprint check | `FAIL` — 8 of 14 match. `R7`–`R12` use the same 0805 part with larger pads for hand soldering, which the written map does not list |
+| PCB layout | Parts placed. No board outline and no copper lines yet |
 | Parts | Bought 2026-09-13, not delivered |
 | D50A pin 1 | **Assumed** |
 | Boards fabricated | 0 |
@@ -85,6 +85,7 @@ It does route the Pi's 3.3 V to the driver's isolated side, because that rail is
 | A | 2026-09-13 | `[ ]` | R1–R12 drawn. **14 nets, netlist check `ALL PASS`.** A mislabelled driver-side net (`INB2` wired to `P1` instead of `B2`) was found and fixed during review — ERC reported nothing about it. Six 50-mil dangling wire ends traced to KiCad's Grid Override for wires and removed |
 | A | 2026-09-13 | `[ ]` | ERC severities raised: `footprint_filter` `ignore` → **error**, `pin_to_pin` warning → **error**. ERC against the files is **44 / 0**, not the 30 / 0 first recorded — an empty footprint field is compared like any other value and matches no filter |
 | A | 2026-09-14 | `[ ]` | **No change to the circuit.** `R7`–`R12` had carried `Package_QFP:PQFP-160_28x28mm_P0.65mm` since R1–R12 were drawn; cleared. **The ERC count did not change: 44 before, 44 after.** Footprint comparison added to [the checker](tools/README.md). Design rules from `fabrication.md` committed to the project file |
+| A | 2026-12-26 | `[ ]` | Local work merged: all 14 footprints assigned, parts placed on the board. A second, simpler design `RoverSpineVersion1_RevA` added |
 
 A revision is **never overwritten** — Rev B will sit next to Rev A.
 
@@ -93,8 +94,8 @@ A revision is **never overwritten** — Rev B will sit next to Rev A.
 ```text
 stage1-signal-adapter/
 ├── README.md     # this file
-├── images/       # picture of the circuit
-├── kicad/        # the KiCad project
+├── images/       # pictures of the circuit and the boards
+├── kicad/        # the two KiCad designs, compared in its README
 ├── bom.md        # bill of materials
 ├── tools/        # the checker, run after every schematic change
 ├── fab/          # the exact Gerber zip sent to the fab (not yet)
@@ -116,7 +117,8 @@ stage1-signal-adapter/
 
 ## Next steps
 
-1. **Assign the fourteen footprints.** **Two completion tests, not one:** ERC at
+1. **Settle the last six footprints** (`R7`–`R12`): keep the larger hand-soldering
+   pads and update the map, or go back to the standard ones. **Two completion tests, not one:** ERC at
    exactly **30 / 0**, *and* [the checker](tools/README.md) at **`ALL PASS`**
    including its footprint block. ERC alone is not enough — `R1`–`R12` all declare
    the filter `R_*`, so an 0805 on a series resistor passes it silently.

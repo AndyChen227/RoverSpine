@@ -6,7 +6,7 @@
 
 > 💡 **In short:** one folder per circuit board. There is one so far, and it is still a drawing.
 
-<img src="../docs/assets/board-1.en.svg" alt="Steps of the first board: circuit drawing done, choosing part outlines is next" width="100%">
+<img src="../docs/assets/board-1.en.svg" alt="Steps of the first board: circuit drawing and part outlines done, copper layout in progress" width="100%">
 
 One directory per board. A board revision is never overwritten — revision B goes
 next to revision A.
@@ -15,7 +15,7 @@ next to revision A.
 
 | Board | Stage | State | Description |
 |---|:---:|:---:|---|
-| [`stage1-signal-adapter`](stage1-signal-adapter/README.md) | 1 | `[ ]` Rev A — schematic complete, footprints not assigned | Passive adapter, 10 connections / 14 nets, Pi ↔ D50A |
+| [`stage1-signal-adapter`](stage1-signal-adapter/README.md) | 1 | `[ ]` Rev A — parts placed, copper not drawn. A [simpler version](stage1-signal-adapter/kicad/README.md) is fully drawn | Passive adapter, 10 connections / 14 nets, Pi ↔ D50A |
 
 Nothing has been fabricated yet. Stage 0 deliberately produces no board.
 

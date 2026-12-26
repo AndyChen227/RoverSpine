@@ -178,8 +178,8 @@ def board_road(lang):
          "zh": [("画", "电路图"), ("选定", "元件封装"), ("画", "铜箔走线"), ("工厂", "打样"), ("焊接", "和测试"), ("装车", "行驶")]}[lang]
     keep = save
     save = lambda name, *a, **k: keep("board-1", *a, **k)
-    progress(lang, {"en": "The steps of the first board", "zh": "第一块板的步骤"}[lang], [(*a, b) for a, b in zip(s, ["done", "doing"] + ["todo"] * 4)], 1,
-             {"en": "Next: choose the outline of all 14 parts", "zh": "下一步：为 14 个元件选定封装"}[lang])
+    progress(lang, {"en": "The steps of the first board", "zh": "第一块板的步骤"}[lang], [(*a, b) for a, b in zip(s, ["done", "done", "doing"] + ["todo"] * 3)], 2,
+             {"en": "Here now: parts placed, copper lines next", "zh": "现在在这里：元件已摆好，接下来画铜线"}[lang])
     save = keep
 
 
